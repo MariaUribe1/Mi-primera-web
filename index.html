@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calendario de Adviento ✨</title>
+  <meta name="description" content="Calendario de Adviento de maquillaje en 3D: un regalo para cada día de diciembre.">
+  <meta name="theme-color" content="#3a1b25">
+  <!-- Icono generado con SVG (sin archivos externos) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='22' y='30' width='20' height='28' rx='3' fill='%23d9ad55'/%3E%3Cpath d='M25 30V14q0-6 7-9l7 6v19z' fill='%23a83b56'/%3E%3C/svg%3E">
+
+  <!-- Tipografías: serif elegante para títulos y sans-serif limpia para textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Three.js desde CDN mediante importmap (módulos ES, sin compilación) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="carga" class="carga" role="status" aria-live="polite">
+    <div class="carga__anillo" aria-hidden="true"></div>
+    <p class="carga__titulo">Calendario de Adviento</p>
+    <p class="carga__nombre" id="nombreCarga"></p>
+    <p class="carga__texto">Preparando tu tocador…</p>
+  </div>
+
+  <!-- Cabecera -->
+  <header class="cabecera">
+    <div class="cabecera__titulo">
+      <p class="cabecera__antetitulo">Calendario de Adviento</p>
+      <h1>de <span id="nombreCabecera"></span></h1>
+    </div>
+    <div class="cabecera__acciones">
+      <button id="botonVista" class="boton boton--cristal" type="button" aria-pressed="false">Ver como cuadrícula</button>
+      <button id="botonSonido" class="boton boton--icono" type="button" aria-label="Silenciar sonido">
+        <svg class="icono-sonido-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icono-sonido-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cuenta atrás (antes del 1 de diciembre) -->
+  <div id="cuentaAtras" class="cuenta" hidden>
+    <p class="cuenta__texto">La magia empieza el 1 de diciembre</p>
+    <p class="cuenta__cifras"><strong id="cuentaDias">0</strong> <span id="cuentaEtiquetaDias">días</span> · <span id="cuentaReloj">00:00:00</span></p>
+  </div>
+
+  <!-- Escena 3D -->
+  <div id="escena3d" class="escena"></div>
+  <p id="pista" class="pista">Arrastra para girar · Pellizca o usa la rueda para acercar · Toca un número para abrirlo</p>
+
+  <!-- Vista de cuadrícula (alternativa accesible) -->
+  <main id="vistaCuadricula" class="cuadricula" hidden>
+    <h2 class="solo-lectores">Los 24 días del calendario</h2>
+    <p id="notaCuadricula" class="cuadricula__nota" hidden></p>
+    <ol id="listaDias" class="cuadricula__lista"></ol>
+  </main>
+
+  <!-- Aviso flotante para días bloqueados -->
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Modal del día -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal__fondo" data-cerrar></div>
+    <article class="modal__tarjeta" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <button class="modal__cerrar" type="button" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal__ilustracion"></div>
+      <p class="modal__dia"></p>
+      <span class="modal__tipo"></span>
+      <h2 id="modalTitulo" class="modal__titulo"></h2>
+      <div class="modal__cuerpo"></div>
+      <p class="modal__firma"></p>
+      <button class="boton boton--oro modal__boton" type="button" data-cerrar>Cerrar</button>
+    </article>
+  </div>
+
+  <noscript>
+    <p class="sin-js">Este calendario necesita JavaScript activado para funcionar. ✨</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
